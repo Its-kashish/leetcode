@@ -2,7 +2,7 @@ class Solution {
 public:
     int majorityElement(vector<int>& nums) {
         int n = nums.size();
-        
+        //1
     //     for (int i=0; i<n;i++){
     //         int freq =0;
         
@@ -18,18 +18,43 @@ public:
     
     //         }
     //         return -1;
-   
-    map<int,int>mpp;
-    for (int i =0; i<n;i++){
-        mpp[nums[i]]++;
+          //2
+//     map<int,int>mpp;
+//     for (int i =0; i<n;i++){
+//         mpp[nums[i]]++;
 
-    }
-    for (auto it: mpp){
-        if(it.second>n/2){
-            return it.first;
+//     }
+//     for (auto it: mpp){
+//         if(it.second>n/2){
+//             return it.first;
+//         }
+//     }           
+// return -1;
+     //3
+     int cnt =0; 
+     int el;
+     for (int i =0; i<n;i++){
+        if(cnt ==0){
+            cnt =1;
+            el = nums[i];
         }
-    }           
-return -1;
+        else if(nums[i]==el){
+            cnt++;
+        }
+        else{
+            cnt--;
+        }
+     }
+     int cnt1=0;
+     for(int i =0; i<n;i++){
+        if(nums[i]==el){
+            cnt1++;
+        }
+        if (cnt1>n/2){
+            return el;
+        }
+     }
+     return -1;
  }
         
          };
